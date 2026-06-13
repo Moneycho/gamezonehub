@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GameZone Hub | Gaming & Custom Wear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0C10;
+            color: #EFF3F6;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Color Palette */
+        :root {
+            --bg-dark: #0A0C10;
+            --bg-card: #14181F;
+            --bg-elevated: #1E2530;
+            --primary-cyan: #00E5FF;
+            --primary-orange: #FF6B00;
+            --primary-purple: #8A2BE2;
+            --text-muted: #9CA3AF;
+            --border-glow: rgba(0, 229, 255, 0.2);
+            --success: #10B981;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #00E5FF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary-cyan);
+            padding-left: 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-cyan);
+            color: #0A0C10;
+            box-shadow: 0 4px 12px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #00c8e0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 229, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-orange);
+            color: #0A0C10;
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 20px 0;
+            background: rgba(10, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00E5FF, #FF6B00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #EFF3F6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-cyan);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 0 40px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(0, 229, 255, 0.15);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--primary-cyan);
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary-cyan);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-cyan);
+            box-shadow: 0 15px 35px rgba(0, 229, 255, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-cyan);
+            margin-bottom: 20px;
+        }
+
+        /* Forms */
+        .order-form {
+            background: var(--bg-elevated);
+            padding: 30px;
+            border-radius: 24px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid #2D3748;
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2);
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #2D3748;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            z-index: 1000;
+            animation: fadeInUp 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: #06080C;
+            padding: 50px 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .nav-flex {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .section {
+                padding: 50px 0;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo"><i class="fas fa-gamepad"></i> GAMEZONE HUB</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#gaming">Gaming</a>
+            <a href="#custom">Custom Wear</a>
+            <a href="#booking">Book/Order</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge"><i class="fas fa-bolt"></i> Campus #1 Gaming & Custom Hub</div>
+                <h1>Play. Design. <br>Rep Your Squad.</h1>
+                <p style="font-size: 1.2rem; margin: 20px 0; color: #CBD5E1;">Affordable gaming lounge + pro-grade custom jerseys, apparel & laptop skins. Built by students, for students.</p>
+                <div class="stats">
+                    <div class="stat-item"><h3>GHS 5/hr</h3><p>Gaming Access</p></div>
+                    <div class="stat-item"><h3>24-48hr</h3><p>Jersey Turnaround</p></div>
+                    <div class="stat-item"><h3>15k+</h3><p>Students Reach</p></div>
+                </div>
+                <div style="margin-top: 30px; display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#booking" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> Book Gaming Session</a>
+                    <a href="#custom" class="btn btn-secondary"><i class="fas fa-tshirt"></i> Design a Jersey</a>
+                </div>
+            </div>
+            <div style="background: linear-gradient(145deg, #00E5FF15, #FF6B0015); border-radius: 40px; padding: 20px; text-align: center;">
+                <i class="fas fa-headset" style="font-size: 6rem; color: var(--primary-cyan);"></i>
+                <i class="fas fa-jersey" style="font-size: 5rem; margin-left: 20px; color: var(--primary-orange);"></i>
+                <i class="fas fa-laptop-code" style="font-size: 5rem; margin-left: 20px; color: var(--primary-purple);"></i>
+                <p style="margin-top: 20px;">FIFA Tournaments | Hall Kits | Custom Stickers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAMING SECTION -->
+    <section id="gaming" class="section">
+        <div class="container">
+            <h2><i class="fas fa-gamepad"></i> Gaming Lounge</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <i class="fas fa-clock service-icon"></i>
+                    <h3>Hourly Pass</h3>
+                    <p class="price-tag">GHS 5 / per game</p>
+                    <p>PS5 & Xbox | FIFA, Racing, Fighting</p>
+                    <button class="btn btn-primary" style="margin-top: 15px; width: 100%;" onclick="openBookingForm('Gaming Hourly Pass', 5)">Book Now</button>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-chart-line service-icon"></i>
+                    <h3>3-Game Rush</h3>
+                    <p class="price-tag">GHS 12</p>
+                    <p>Best for after-lecture squad</p>
+                    <button class="btn btn-primary" style="margin-top: 15px; width: 100%;" onclick="openBookingForm('3-Hour Gaming Session', 12)">Book Now</button>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-trophy service-icon"></i>
+                    <h3>Day Pass</h3>
+                    <p class="price-tag">GHS 20</p>
+                    <p>6 hours + tournament eligibility</p>
+                    <button class="btn btn-primary" style="margin-top: 15px; width: 100%;" onclick="openBookingForm('Day Pass Gaming', 20)">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOM WEAR SECTION (Jerseys, Apparel, Stickers) -->
+    <section id="custom" class="section" style="background: radial-gradient(circle at 10% 20%, #0F1219, #0A0C10);">
+        <div class="container">
+            <h2><i class="fas fa-palette"></i> Custom Wear & Stickers</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <i class="fas fa-futbol service-icon" style="color: var(--primary-orange);"></i>
+                    <h3>Custom Football Jersey</h3>
+                    <p class="price-tag">GHS 120</p>
+                    <p>Name, Number, Logo. Full sublimation quality.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px; width: 100%;" onclick="openCustomForm('Custom Football Jersey', 120)">Order Jersey</button>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-tshirt service-icon" style="color: var(--primary-orange);"></i>
+                    <h3>Custom T-Shirt</h3>
+                    <p class="price-tag">GHS 60</p>
+                    <p>Any print, hall merch, or event gear.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px; width: 100%;" onclick="openCustomForm('Custom T-Shirt', 60)">Order T-Shirt</button>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-laptop service-icon" style="color: var(--primary-purple);"></i>
+                    <h3>Laptop Sticker / Skin</h3>
+                    <p class="price-tag">GHS 5 - 35</p>
+                    <p>Single die-cut or full laptop wrap.</p>
+                    <button class="btn btn-secondary" style="margin-top: 15px; width: 100%;" onclick="openStickerForm()">Get Stickers</button>
+                </div>
+                <div class="product-card">
+                    <i class="fas fa-users service-icon"></i>
+                    <h3>Bulk Team Order (10+)</h3>
+                    <p class="price-tag">GHS 100 / jersey</p>
+                    <p>Hall/Department special pricing.</p>
+                    <button class="btn btn-primary" style="margin-top: 15px; width: 100%;" onclick="openBulkForm()">Inquire Bulk</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING & ORDER FORM (DYNAMIC) -->
+    <section id="booking" class="section">
+        <div class="container">
+            <h2><i class="fas fa-clipboard-list"></i> Book or Place Order</h2>
+            <div class="card" id="dynamicFormCard" style="max-width: 700px; margin: 0 auto;">
+                <div id="formHeader" style="margin-bottom: 20px;">
+                    <h3 id="formTitle">Select a service above to get started</h3>
+                    <p id="formDesc">Click "Book Now" or "Order Jersey" on any product card.</p>
+                </div>
+                <form id="mainOrderForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="e.g. Derrick Quainoo">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="0244 XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required placeholder="student@uew.edu.gh">
+                    </div>
+                    <div class="form-group" id="specialFieldsContainer">
+                        <!-- Dynamic fields for custom design details will appear here -->
+                    </div>
+                    <input type="hidden" id="productName" value="">
+                    <input type="hidden" id="productPrice" value="0">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Submit Request</button>
+                </form>
+                <div id="formStatus" style="margin-top: 15px; font-size: 0.9rem;"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> Shop 4, Vocational & Technical Education Forecourt, UCC | <i class="fab fa-whatsapp"></i> 0540473982</p>
+        <p style="margin-top: 15px;">© 2026 GameZone Hub & Custom Wear — Level Up Your Style</p>
+    </div>
+</footer>
+
+<script>
+    // Global variables to manage dynamic form
+    let currentProduct = "";
+    let currentPrice = 0;
+    let currentType = ""; // 'gaming', 'jersey', 'sticker', 'bulk'
+
+    function openBookingForm(product, price) {
+        currentProduct = product;
+        currentPrice = price;
+        currentType = 'gaming';
+        document.getElementById('formTitle').innerHTML = `<i class="fas fa-gamepad"></i> ${product} — GHS ${price}`;
+        document.getElementById('formDesc').innerHTML = "Fill your details and preferred time slot.";
+        document.getElementById('productName').value = product;
+        document.getElementById('productPrice').value = price;
+        
+        // Custom fields for gaming
+        let specialHtml = `
+            <div class="form-group">
+                <label>Preferred Date & Time *</label>
+                <input type="datetime-local" id="bookingSlot" required>
+            </div>
+            <div class="form-group">
+                <label>Number of Players (if group)</label>
+                <input type="number" id="playerCount" placeholder="1-4 players" value="1" min="1" max="4">
+            </div>
+            <div class="form-group">
+                <label>Special requests (controller preference, etc.)</label>
+                <textarea id="notes" rows="2" placeholder="Optional"></textarea>
+            </div>
+        `;
+        document.getElementById('specialFieldsContainer').innerHTML = specialHtml;
+        document.getElementById('dynamicFormCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openCustomForm(product, price) {
+        currentProduct = product;
+        currentPrice = price;
+        currentType = 'jersey';
+        document.getElementById('formTitle').innerHTML = `<i class="fas fa-tshirt"></i> ${product} — GHS ${price}`;
+        document.getElementById('formDesc').innerHTML = "Tell us your design concept & size.";
+        document.getElementById('productName').value = product;
+        document.getElementById('productPrice').value = price;
+        
+        let specialHtml = `
+            <div class="form-group">
+                <label>Jersey Size *</label>
+                <select id="size" required>
+                    <option value="">Select Size</option>
+                    <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Design Details (Team name, number, colors) *</label>
+                <textarea id="designDetails" rows="3" required placeholder="e.g. 'BLACK STARS inspired, number 10, name ANDOH'"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Upload reference image (optional) - via WhatsApp after order</label>
+                <input type="text" id="imageRef" placeholder="We'll contact you on WhatsApp for visual reference">
+            </div>
+        `;
+        document.getElementById('specialFieldsContainer').innerHTML = specialHtml;
+        document.getElementById('dynamicFormCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openStickerForm() {
+        currentProduct = "Laptop Stickers / Skin";
+        currentPrice = 0; // dynamic
+        currentType = 'sticker';
+        document.getElementById('formTitle').innerHTML = `<i class="fas fa-laptop"></i> Laptop Stickers & Skins`;
+        document.getElementById('formDesc').innerHTML = "Choose type and quantity.";
+        document.getElementById('productName').value = "Custom Laptop Sticker";
+        document.getElementById('productPrice').value = 0;
+        
+        let specialHtml = `
+            <div class="form-group">
+                <label>Sticker Type *</label>
+                <select id="stickerType" required onchange="updateStickerPrice()">
+                    <option value="single">Single Die-Cut Sticker (GHS 5)</option>
+                    <option value="set5">Set of 5 Small Stickers (GHS 20)</option>
+                    <option value="fullskin">Full Laptop Skin (GHS 35)</option>
+                    <option value="customsheet">Custom Sheet (10+ designs) GHS 40</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Design description / text / logo</label>
+                <textarea id="stickerDesign" rows="2" placeholder="e.g. 'Gamer tag: KATSEPOR', or gaming logo"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Quantity (if applicable)</label>
+                <input type="number" id="stickerQty" value="1" min="1">
+            </div>
+        `;
+        document.getElementById('specialFieldsContainer').innerHTML = specialHtml;
+        document.getElementById('dynamicFormCard').scrollIntoView({ behavior: 'smooth' });
+        updateStickerPrice();
+    }
+
+    function updateStickerPrice() {
+        let type = document.getElementById('stickerType')?.value;
+        let price = 5;
+        if (type === 'set5') price = 20;
+        else if (type === 'fullskin') price = 35;
+        else if (type === 'customsheet') price = 40;
+        else price = 5;
+        currentPrice = price;
+        document.getElementById('productPrice').value = price;
+        let titleElem = document.getElementById('formTitle');
+        if (titleElem) titleElem.innerHTML = `<i class="fas fa-laptop"></i> Laptop Stickers — GHS ${price}`;
+    }
+
+    function openBulkForm() {
+        currentProduct = "Bulk Jersey Order (10+ units)";
+        currentType = 'bulk';
+        document.getElementById('formTitle').innerHTML = `<i class="fas fa-users"></i> Bulk Team Order — Special Pricing`;
+        document.getElementById('formDesc').innerHTML = "Perfect for halls, departments, or sports teams. Get quote.";
+        document.getElementById('productName').value = "Bulk Jersey Order";
+        document.getElementById('productPrice').value = 100; // per unit base
+        
+        let specialHtml = `
+            <div class="form-group">
+                <label>Estimated Quantity *</label>
+                <input type="number" id="bulkQty" placeholder="e.g. 15" required>
+            </div>
+            <div class="form-group">
+                <label>Team/Hall Name</label>
+                <input type="text" id="teamName" placeholder="e.g. ATLANTIC HALL">
+            </div>
+            <div class="form-group">
+                <label>Design & Color Preferences</label>
+                <textarea id="bulkDesign" rows="2" placeholder="Primary color, logo idea..."></textarea>
+            </div>
+        `;
+        document.getElementById('specialFieldsContainer').innerHTML = specialHtml;
+        document.getElementById('dynamicFormCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Handle form submission
+    document.getElementById('mainOrderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Gather basic info
+        let name = document.getElementById('fullName').value.trim();
+        let phone = document.getElementById('phone').value.trim();
+        let email = document.getElementById('email').value.trim();
+        let product = document.getElementById('productName').value;
+        let price = document.getElementById('productPrice').value;
+        
+        if(!name || !phone || !email) {
+            showToast("Please fill in name, phone and email", "error");
+            return;
+        }
+        
+        // Build order details string
+        let details = `Product: ${product}\nPrice: GHS ${price}\n`;
+        
+        if(currentType === 'gaming') {
+            let slot = document.getElementById('bookingSlot')?.value || "Not specified";
+            let players = document.getElementById('playerCount')?.value || 1;
+            let notes = document.getElementById('notes')?.value || "";
+            details += `Slot: ${slot}\nPlayers: ${players}\nNotes: ${notes}`;
+        } 
+        else if(currentType === 'jersey') {
+            let size = document.getElementById('size')?.value;
+            let design = document.getElementById('designDetails')?.value;
+            details += `Size: ${size}\nDesign: ${design}`;
+        }
+        else if(currentType === 'sticker') {
+            let typeSelect = document.getElementById('stickerType');
+            let typeText = typeSelect?.options[typeSelect.selectedIndex]?.text || "";
+            let desc = document.getElementById('stickerDesign')?.value;
+            let qty = document.getElementById('stickerQty')?.value;
+            details += `Type: ${typeText}\nDesign: ${desc}\nQuantity: ${qty}`;
+        }
+        else if(currentType === 'bulk') {
+            let qty = document.getElementById('bulkQty')?.value;
+            let team = document.getElementById('teamName')?.value;
+            let design = document.getElementById('bulkDesign')?.value;
+            details += `Quantity: ${qty}\nTeam: ${team}\nDesign: ${design}`;
+        }
+        
+        // Log to console (simulate backend/store)
+        console.log("===== NEW ORDER =====");
+        console.log("Customer:", name, phone, email);
+        console.log(details);
+        console.log("====================");
+        
+        // In real implementation: send to Google Forms webhook, email, or backend API.
+        // For demo: show success message.
+        showToast(`✅ Order received! We'll contact ${phone} via WhatsApp within 2 hours.`, "success");
+        
+        // Optionally reset form
+        this.reset();
+        document.getElementById('specialFieldsContainer').innerHTML = "";
+        document.getElementById('formTitle').innerHTML = "Order placed! Check your WhatsApp/Email.";
+        document.getElementById('formDesc').innerHTML = "Thank you for choosing GameZone Hub.";
+        
+        // Reset global variables after 2 sec
+        setTimeout(() => {
+            document.getElementById('formTitle').innerHTML = "Select a service above to get started";
+            document.getElementById('formDesc').innerHTML = 'Click "Book Now" or "Order Jersey" on any product card.';
+        }, 3000);
+    });
+    
+    function showToast(message, type = "success") {
+        let toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.innerHTML = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 4000);
+    }
+    
+    // Helper to update sticker price when dropdown changes (if already on sticker form)
+    window.updateStickerPrice = updateStickerPrice;
+</script>
+</body>
+</html>
